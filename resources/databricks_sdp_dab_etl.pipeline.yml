@@ -1,0 +1,21 @@
+# SDP Sales DLT pipeline — Bronze / Silver / Gold
+
+resources:
+  pipelines:
+    databricks_sdp_dab_etl:
+      name: databricks_sdp_dab_etl
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+
+      configuration:
+        landing_zone_path: ${var.landing_zone_path}
+
+      libraries:
+        - file:
+            path: ../src/databricks_sdp_dab_etl/transformations/bronze.py
+        - file:
+            path: ../src/databricks_sdp_dab_etl/transformations/silver.py
+        - file:
+            path: ../src/databricks_sdp_dab_etl/transformations/gold.py
+

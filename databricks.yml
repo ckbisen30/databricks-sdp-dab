@@ -1,0 +1,59 @@
+# This is a Databricks asset bundle definition for databricks_sdp_dab.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: databricks_sdp_dab
+  uuid: <your-bundle-uuid>
+
+include:
+  - resources/*.yml
+
+sync:
+  exclude:
+    - .azure
+    - .vscode
+    - .git
+    - scripts
+    - tests
+    - CLAUDE.md
+    - README.md
+    - explorations
+    - data
+    - .claude
+    - .venv
+    - fixtures
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+  landing_zone_path:
+    description: ADLS Gen2 abfss path to the CSV landing zone
+
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://<your-dev-workspace-url>
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: <your-dev-catalog>
+      schema: dev
+      landing_zone_path: abfss://landing@<your-dev-adls>.dfs.core.windows.net/orders/
+  prod:
+    mode: production
+    run_as:
+      service_principal_name: <your-sp-app-id>
+    workspace:
+      host: https://<your-prod-workspace-url>
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: <your-prod-catalog>
+      schema: prod
+      landing_zone_path: abfss://landing@<your-prod-adls>.dfs.core.windows.net/orders/
+    permissions:
+      - service_principal_name: <your-sp-app-id>
+        level: CAN_MANAGE
+      - user_name: <your-email>
+        level: CAN_MANAGE

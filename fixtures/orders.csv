@@ -1,0 +1,5 @@
+order_id,customer_id,product_id,product_name,quantity,unit_price,order_date,status
+O001,C001,P001,Widget A,2,10.00,2024-01-01,completed
+O002,C002,P002,Widget B,3,20.00,2024-01-01,completed
+O003,C003,P001,Widget A,1,10.00,2024-01-02,completed
+O004,C004,P002,Widget B,5,20.00,2024-01-02,completed

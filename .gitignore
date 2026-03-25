@@ -1,0 +1,28 @@
+# Databricks CLI state
+.databricks/
+.databrickscfg
+
+# Local environment variables — may contain secrets
+.env
+*.env
+
+# Python build artifacts
+build/
+dist/
+__pycache__/
+*.egg-info
+.venv/
+
+# Local scratch and exploration work — not for CI
+scratch/**
+!scratch/README.md
+**/explorations/**
+
+# Data files — upload via scripts/upload_sample_data.sh, not git
+data/
+
+# Notebooks — managed in Databricks workspace, not in git
+*.ipynb
+
+# Claude Code — local settings may contain personal preferences or secrets
+.claude/settings.local.json
